@@ -1,6 +1,7 @@
 const r = require("raylib");
 const g = require("./ground");
 const d = require("./dino")
+const o = require("./obstacle")
 
 function running() {
   return !r.WindowShouldClose();
@@ -11,7 +12,7 @@ function setup() {
     width: 1024,
     height: 256,
   }
-  const groundY = world.height - 100;
+  const groundY = world.height - 60;
 
   world.ground = {
     start: {
@@ -33,6 +34,15 @@ function setup() {
     height: 48,
   }
 
+  const obstacleY = world.ground.start.y - 32;
+
+  world.obstacle = {
+    x: 600,
+    y: obstacleY,
+    width: 16,
+    height: 32,
+  }
+
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(world.width, world.height, "Dino");
   r.SetTargetFPS(60);
@@ -48,6 +58,7 @@ function draw(world) {
 
   g.drawGround(world.ground);
   d.drawDino(world.dino);
+  o.drawObstacle(world.obstacle)
 
   r.EndDrawing();
 }
