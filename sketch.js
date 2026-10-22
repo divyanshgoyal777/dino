@@ -1,5 +1,6 @@
 const r = require("raylib");
 const g = require("./ground");
+const d = require("./dino")
 
 function running() {
   return !r.WindowShouldClose();
@@ -23,6 +24,15 @@ function setup() {
     }
   };
 
+  const dinoY = world.ground.start.y - 48;
+
+  world.dino = {
+    x: 200,
+    y: dinoY,
+    width: 32,
+    height: 48,
+  }
+
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(world.width, world.height, "Dino");
   r.SetTargetFPS(60);
@@ -37,6 +47,7 @@ function draw(world) {
   r.ClearBackground(r.WHITE);
 
   g.drawGround(world.ground);
+  d.drawDino(world.dino);
 
   r.EndDrawing();
 }
