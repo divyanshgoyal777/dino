@@ -4,11 +4,29 @@ function running() {
   return !r.WindowShouldClose();
 }
 
-function setup() {}
+function setup() {
+  const world = {
+    height: 1000,
+    width: 1000,
+  };
 
-function update() {}
+  r.SetTraceLogLevel(r.LOG_NONE);
+  r.InitWindow(world.width, world.height, "Dino");
+  r.SetTargetFPS(60);
 
-function draw() {}
+  return world;
+}
+
+function update() { }
+
+function draw(world) {
+  r.BeginDrawing();
+  r.ClearBackground(r.WHITE);
+
+  r.DrawRectangle(10, 10, 100, 100, r.BLACK);
+
+  r.EndDrawing();
+}
 
 function teardown() {
   r.CloseWindow();
