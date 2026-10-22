@@ -1,4 +1,5 @@
 const r = require("raylib");
+const g = require("./ground");
 
 function running() {
   return !r.WindowShouldClose();
@@ -6,8 +7,20 @@ function running() {
 
 function setup() {
   const world = {
-    height: 1000,
-    width: 1000,
+    width: 1024,
+    height: 256,
+  }
+  const groundY = world.height - 100;
+
+  world.ground = {
+    start: {
+      x: 0,
+      y: groundY,
+    },
+    end: {
+      x: world.width,
+      y: groundY,
+    }
   };
 
   r.SetTraceLogLevel(r.LOG_NONE);
@@ -23,7 +36,7 @@ function draw(world) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  r.DrawRectangle(10, 10, 100, 100, r.BLACK);
+  g.drawGround(world.ground);
 
   r.EndDrawing();
 }
