@@ -35,14 +35,30 @@ function setup() {
     height: 48,
   }
 
-  const obstacleY = world.ground.start.y - 32;
 
-  world.obstacle = {
+  world.obstacle1 = {
+    x: 400,
+    width: 32,
+    height: 48,
+  }
+
+  world.obstacle1.y = world.ground.start.y - world.obstacle1.height;
+
+  world.obstacle2 = {
     x: 600,
-    y: obstacleY,
     width: 16,
     height: 32,
   }
+
+  world.obstacle2.y = world.ground.start.y - world.obstacle2.height;
+
+  world.obstacle3 = {
+    x: 700,
+    width: 48,
+    height: 64,
+  }
+
+  world.obstacle3.y = world.ground.start.y - world.obstacle3.height;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(world.width, world.height, "Dino");
@@ -59,7 +75,9 @@ function draw(world) {
 
   g.drawGround(world.ground);
   d.drawDino(world.dino);
-  o.drawObstacle(world.obstacle)
+  o.drawObstacle(world.obstacle1);
+  o.drawObstacle(world.obstacle2);
+  o.drawObstacle(world.obstacle3);
 
   r.EndDrawing();
 }
