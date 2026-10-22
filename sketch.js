@@ -12,6 +12,7 @@ function setup() {
     width: 1024,
     height: 256,
   }
+
   const groundY = world.height - 60;
 
   world.ground = {
