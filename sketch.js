@@ -26,11 +26,15 @@ function setup() {
 
   world.dino = {
     x: 200,
+    y: world.ground.start.y - 48,
     width: 32,
     height: 48,
-  }
-
-  world.dino.y = world.ground.start.y - 48;
+    prevPos: world.ground.start.y - 48,
+    maxJump: world.ground.start.y - 100,
+    velocity: 3,
+    isJump: false,
+    jumpingUp: true,
+  };
 
   world.obstacles = {
     obs1: {
@@ -61,7 +65,14 @@ function setup() {
   return world;
 }
 
-function update(world) { }
+function update(world) {
+  if (r.IsKeyPressed(r.KEY_SPACE) && !world.dino.isJump) {
+    world.dino.isJump = true;
+  }
+  if (world.dino.isJump) {
+    d.jumpDino(world.dino);
+  }
+}
 
 function draw(world) {
   r.BeginDrawing();
