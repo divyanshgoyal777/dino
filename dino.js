@@ -10,14 +10,12 @@ function drawDino(dino) {
 
 function jumpDino(dino) {
     if (!dino.isJump) return;
-    const dt = r.GetFrameTime();
-    const movementSpeed = 5;
-    dino.velocity += dino.gravity * dt * movementSpeed;
-    dino.y += dino.velocity * dt * movementSpeed;
+
+    dino.currentVelocity += dino.gravity * r.GetFrameTime();
+    dino.y += dino.currentVelocity;
 
     if (dino.y >= dino.prevPos) {
-        dino.y = dino.prevPos;
-        dino.velocity = 0;
+        dino.currentVelocity = dino.initialVelocity;
         dino.isJump = false;
     }
 }
