@@ -5,11 +5,14 @@ function drawDino(dino) {
 }
 
 function jumpDino(dino) {
-    dino.y -= dino.velocity;
+    if (dino.isJump) {
+        dino.y -= dino.velocity;
+    }
     if (dino.y <= dino.maxJump) {
         dino.velocity = -dino.velocity;
     }
-    if (dino.y >= dino.prevPos) {
+    if (dino.y > dino.prevPos) {
+        dino.y = dino.prevPos;
         dino.velocity = -dino.velocity;
         dino.isJump = false;
     }

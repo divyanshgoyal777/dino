@@ -21,16 +21,19 @@ function setup() {
     end: {
       x: world.width,
       y: 200,
-    }
+    },
+    thickness: 6,
   };
+
+  const groundOffset = 0.5 * world.ground.thickness;
 
   world.dino = {
     x: 200,
-    y: world.ground.start.y - 48,
+    y: world.ground.start.y - 48 - groundOffset,
     width: 32,
     height: 48,
-    prevPos: world.ground.start.y - 48,
-    maxJump: world.ground.start.y - 100,
+    prevPos: world.ground.start.y - 48 - groundOffset,
+    maxJump: world.ground.start.y - 120 - groundOffset,
     velocity: 3,
     isJump: false,
   };
@@ -53,9 +56,9 @@ function setup() {
     }
   }
 
-  world.obstacles.obs1.y = world.ground.start.y - world.obstacles.obs1.height;
-  world.obstacles.obs2.y = world.ground.start.y - world.obstacles.obs2.height;
-  world.obstacles.obs3.y = world.ground.start.y - world.obstacles.obs3.height;
+  world.obstacles.obs1.y = world.ground.start.y - world.obstacles.obs1.height - groundOffset;
+  world.obstacles.obs2.y = world.ground.start.y - world.obstacles.obs2.height - groundOffset;
+  world.obstacles.obs3.y = world.ground.start.y - world.obstacles.obs3.height - groundOffset;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(world.width, world.height, "Dino");
@@ -64,22 +67,22 @@ function setup() {
   return world;
 }
 
-function update(world) {
-  if (r.IsKeyPressed(r.KEY_SPACE) || world.dino.isJump) {
-    world.dino.isJump = true;
-    d.jumpDino(world.dino);
+function update(ground, dino, obstacles) {
+  if (r.IsKeyPressed(r.KEY_SPACE)) {
+    dino.isJump = true;
   }
+  d.jumpDino(dino);
 }
 
-function draw(world) {
+function draw(ground, dino, obstacles) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  g.drawGround(world.ground);
-  d.drawDino(world.dino);
-  o.drawObstacle(world.obstacles.obs1);
-  o.drawObstacle(world.obstacles.obs2);
-  o.drawObstacle(world.obstacles.obs3);
+  g.drawGround(ground);
+  d.drawDino(dino);
+  o.drawObstacle(obstacles.obs1);
+  o.drawObstacle(obstacles.obs2);
+  o.drawObstacle(obstacles.obs3);
 
   r.EndDrawing();
 }
