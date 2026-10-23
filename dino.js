@@ -1,7 +1,11 @@
 const r = require("raylib");
 
+function createDino(x, y, width, height, color) {
+    return { x, y, width, height, color };
+}
+
 function drawDino(dino) {
-    r.DrawRectangle(dino.x, dino.y, dino.width, dino.height, r.DARKGREEN);
+    r.DrawRectangle(dino.x, dino.y, dino.width, dino.height, dino.color);
 }
 
 function jumpDino(dino) {
@@ -19,6 +23,7 @@ function jumpDino(dino) {
 }
 
 module.exports = {
+    createDino,
     drawDino,
     jumpDino,
 }

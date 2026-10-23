@@ -8,63 +8,33 @@ function running() {
 }
 
 function setup() {
-  const world = {
-    width: 1024,
-    height: 256,
-  }
+  const world = { width: 1024, height: 256 };
 
-  world.ground = {
-    start: {
-      x: 0,
-      y: 200,
-    },
-    end: {
-      x: world.width,
-      y: 200,
-    },
-    thickness: 6,
-  };
+  const ground = g.createGround(0, 200, world.width, 200, 6, r.BLACK);
+  const groundOffset = 0.5 * ground.thickness;
 
-  const groundOffset = 0.5 * world.ground.thickness;
+  const dino = d.createDino(200, ground.start.y - 48 - groundOffset, 32, 48, r.DARKGREEN);
 
-  world.dino = {
-    x: 200,
-    y: world.ground.start.y - 48 - groundOffset,
-    width: 32,
-    height: 48,
-    prevPos: world.ground.start.y - 48 - groundOffset,
-    maxJump: world.ground.start.y - 120 - groundOffset,
-    velocity: 3,
-    isJump: false,
-  };
+  dino.prevPos = ground.start.y - 48 - groundOffset;
+  dino.maxJump = ground.start.y - 120 - groundOffset;
+  dino.velocity = 3;
+  dino.isJump = false;
 
-  world.obstacles = {
-    obs1: {
-      x: 400,
-      width: 32,
-      height: 48,
-    },
-    obs2: {
-      x: 600,
-      width: 16,
-      height: 32,
-    },
-    obs3: {
-      x: 700,
-      width: 48,
-      height: 64,
-    }
-  }
+  const obs1 = o.createObstacle(400, 32, 48, r.RED);
+  const obs2 = o.createObstacle(600, 16, 32, r.RED);
+  const obs3 = o.createObstacle(700, 48, 64, r.RED);
 
-  world.obstacles.obs1.y = world.ground.start.y - world.obstacles.obs1.height - groundOffset;
-  world.obstacles.obs2.y = world.ground.start.y - world.obstacles.obs2.height - groundOffset;
-  world.obstacles.obs3.y = world.ground.start.y - world.obstacles.obs3.height - groundOffset;
+  obs1.y = ground.start.y - obs1.height - groundOffset;
+  obs2.y = ground.start.y - obs2.height - groundOffset;
+  obs3.y = ground.start.y - obs3.height - groundOffset;
+
+  const obstacles = { obs1, obs2, obs3 };
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(world.width, world.height, "Dino");
   r.SetTargetFPS(60);
 
-  return world;
+  return { ground, dino, obstacles };
 }
 
 function update(ground, dino, obstacles) {

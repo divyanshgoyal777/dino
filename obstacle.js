@@ -1,16 +1,14 @@
 const r = require("raylib");
 
-const DARKRED = {
-    r: 175,
-    g: 50,
-    b: 60,
-    a: 255,
+function createObstacle(x, width, height, color) {
+    return { x, width, height, color };
 }
 
 function drawObstacle(obstacle) {
-    r.DrawRectangle(obstacle.x, obstacle.y, obstacle.width, obstacle.height, DARKRED);
+    r.DrawRectangle(obstacle.x, obstacle.y, obstacle.width, obstacle.height, obstacle.color);
 }
 
 module.exports = {
+    createObstacle,
     drawObstacle,
 }

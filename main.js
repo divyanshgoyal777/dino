@@ -8,8 +8,8 @@ function loop(ground, dino, obstacles) {
 }
 
 function main() {
-  const world = sketch.setup();
-  loop(world.ground, world.dino, world.obstacles);
+  const { ground, dino, obstacles } = sketch.setup();
+  loop(ground, dino, obstacles);
   sketch.teardown();
 }
 
