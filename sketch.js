@@ -38,7 +38,7 @@ function setup() {
 }
 
 function update(ground, dino, obstacles) {
-  if (r.IsKeyPressed(r.KEY_SPACE) && !dino.isJump) {
+  if ((r.IsKeyPressed(r.KEY_SPACE) || r.IsKeyPressed(r.KEY_W) || r.IsKeyPressed(r.KEY_UP)) && !dino.isJump) {
     dino.velocity = -30;
     dino.isJump = true;
   }
