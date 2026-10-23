@@ -9,15 +9,15 @@ function drawDino(dino) {
 }
 
 function jumpDino(dino) {
-    if (dino.isJump) {
-        dino.y -= dino.velocity;
-    }
-    if (dino.y <= dino.maxJump) {
-        dino.velocity = -dino.velocity;
-    }
-    if (dino.y > dino.prevPos) {
+    if (!dino.isJump) return;
+    const dt = r.GetFrameTime();
+    const movementSpeed = 5;
+    dino.velocity += dino.gravity * dt * movementSpeed;
+    dino.y += dino.velocity * dt * movementSpeed;
+
+    if (dino.y >= dino.prevPos) {
         dino.y = dino.prevPos;
-        dino.velocity = -dino.velocity;
+        dino.velocity = 0;
         dino.isJump = false;
     }
 }

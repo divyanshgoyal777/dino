@@ -16,9 +16,9 @@ function setup() {
   const dino = d.createDino(200, ground.start.y - 48 - groundOffset, 32, 48, r.DARKGREEN);
 
   dino.prevPos = ground.start.y - 48 - groundOffset;
-  dino.maxJump = ground.start.y - 120 - groundOffset;
-  dino.velocity = 3;
+  dino.velocity = 0;
   dino.isJump = false;
+  dino.gravity = 5;
 
   const obs1 = o.createObstacle(400, 32, 48, r.RED);
   const obs2 = o.createObstacle(600, 16, 32, r.RED);
@@ -38,7 +38,8 @@ function setup() {
 }
 
 function update(ground, dino, obstacles) {
-  if (r.IsKeyPressed(r.KEY_SPACE)) {
+  if (r.IsKeyPressed(r.KEY_SPACE) && !dino.isJump) {
+    dino.velocity = -30;
     dino.isJump = true;
   }
   d.jumpDino(dino);
