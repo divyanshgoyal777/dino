@@ -5,19 +5,13 @@ function drawDino(dino) {
 }
 
 function jumpDino(dino) {
-    if (dino.jumpingUp) {
-        dino.y -= dino.velocity;
-        if (dino.y <= dino.maxJump) {
-            dino.y = dino.maxJump;
-            dino.jumpingUp = false;
-        }
-    } else {
-        dino.y += dino.velocity;
-        if (dino.y >= dino.prevPos) {
-            dino.y = dino.prevPos;
-            dino.isJump = false;
-            dino.jumpingUp = true;
-        }
+    dino.y -= dino.velocity;
+    if (dino.y <= dino.maxJump) {
+        dino.velocity = -dino.velocity;
+    }
+    if (dino.y >= dino.prevPos) {
+        dino.velocity = -dino.velocity;
+        dino.isJump = false;
     }
 }
 

@@ -66,10 +66,8 @@ function setup() {
 }
 
 function update(world) {
-  if (r.IsKeyPressed(r.KEY_SPACE) && !world.dino.isJump) {
+  if (r.IsKeyPressed(r.KEY_SPACE) || world.dino.isJump) {
     world.dino.isJump = true;
-  }
-  if (world.dino.isJump) {
     d.jumpDino(world.dino);
   }
 }
