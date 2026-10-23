@@ -29,11 +29,10 @@ function setup() {
     y: world.ground.start.y - 48,
     width: 32,
     height: 48,
-    prevPos: world.ground.start.y - 48,
+    prevPos: world.dino.y,
     maxJump: world.ground.start.y - 100,
     velocity: 3,
     isJump: false,
-    jumpingUp: true,
   };
 
   world.obstacles = {
