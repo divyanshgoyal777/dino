@@ -10,12 +10,18 @@ function running() {
 function setup() {
   const world = { width: 1024, height: 256 };
 
-  const ground = g.createGround(0, 200, world.width, 200, 6, r.BLACK);
-  const groundOffset = 0.5 * ground.thickness;
+  r.SetTraceLogLevel(r.LOG_NONE);
+  r.InitWindow(world.width, world.height, "Dino");
+  r.SetTargetFPS(60);
+
+  const groundY = world.height - world.height / 5;
+
+  const ground = g.createGround(0, groundY, world.width, groundY, 6, r.BLACK);
+  const groundOffset = 0.4 * ground.thickness;
 
   const dino = d.createDino(200, ground.start.y - 48 - groundOffset, 32, 48, r.DARKGREEN);
 
-  dino.prevPos = ground.start.y - 48 - groundOffset;
+  dino.prevPos = ground.start.y - dino.height - groundOffset;
   dino.initialVelocity = -5;
   dino.currentVelocity = -5;
   dino.gravity = 9.8;
@@ -31,18 +37,16 @@ function setup() {
 
   const obstacles = { obs1, obs2, obs3 };
 
-  r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(world.width, world.height, "Dino");
-  r.SetTargetFPS(60);
-
   return { ground, dino, obstacles };
 }
 
 function update(ground, dino, obstacles) {
   const key = r.GetKeyPressed();
+
   if (d.isJumpKeyPressed(key)) {
     d.startJump(dino);
   }
+
   d.updateDinoJump(dino);
 }
 
