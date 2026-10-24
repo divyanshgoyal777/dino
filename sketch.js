@@ -39,10 +39,11 @@ function setup() {
 }
 
 function update(ground, dino, obstacles) {
-  if ((r.IsKeyPressed(r.KEY_SPACE) || r.IsKeyPressed(r.KEY_W) || r.IsKeyPressed(r.KEY_UP)) && !dino.isJump) {
-    dino.isJump = true;
+  const key = r.GetKeyPressed();
+  if (d.isJumpKeyPressed(key)) {
+    d.startJump(dino);
   }
-  d.jumpDino(dino);
+  d.updateDinoJump(dino);
 }
 
 function draw(ground, dino, obstacles) {
