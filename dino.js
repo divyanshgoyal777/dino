@@ -12,14 +12,17 @@ function startJump(dino) {
     dino.isJump = true;
 }
 
-function updateDinoJump(dino) {
+function updateDinoJump(dino, gravity) {
     if (dino.isJump) {
-        jumpDino(dino);
+        jumpDino(dino, gravity);
     }
 }
 
 function isJumpKeyPressed(key) {
-    return key === 32 || key === 265 || key === 87;
+    const wKey = 87;
+    const spacebarKey = 32;
+    const upArrowKey = 265;
+    return key === wKey || key === spacebarKey || key === upArrowKey;
 }
 
 function resetDino(dino) {
@@ -29,11 +32,12 @@ function resetDino(dino) {
     }
 }
 
-function jumpDino(dino) {
+function jumpDino(dino, gravity) {
     if (!dino.isJump) return;
 
-    dino.currentVelocity += dino.gravity * r.GetFrameTime();
-    dino.y += dino.currentVelocity;
+    const dt = r.GetFrameTime();
+    dino.currentVelocity -= gravity * dt;
+    dino.y -= dino.currentVelocity * dt;
 
     resetDino(dino);
 }
