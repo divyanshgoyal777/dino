@@ -27,6 +27,7 @@ function isJumpKeyPressed(key) {
 
 function resetDino(dino) {
     if (dino.y >= dino.prevPos) {
+        dino.y = dino.prevPos;
         dino.currentVelocity = dino.initialVelocity;
         dino.isJump = false;
     }

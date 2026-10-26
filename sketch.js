@@ -14,7 +14,7 @@ function setup() {
   r.InitWindow(world.width, world.height, world.title);
   r.SetTargetFPS(world.fps);
 
-  const gravity = 2160;
+  const gravity = 0.7 * world.fps * world.fps;
 
   const groundHeightDivisor = 5;
   const groundY = world.height - world.height / groundHeightDivisor;
@@ -29,8 +29,8 @@ function setup() {
   const dino = d.createDino(200, dinoY, 32, 48, r.DARKGREEN);
 
   dino.prevPos = ground.start.y - dino.height - groundOffset;
-  dino.initialVelocity = 600;
-  dino.currentVelocity = 600;
+  dino.initialVelocity = 12 * world.fps;
+  dino.currentVelocity = dino.initialVelocity;
   dino.isJump = false;
 
   const obs1 = o.createObstacle(400, 32, 48, r.RED);
