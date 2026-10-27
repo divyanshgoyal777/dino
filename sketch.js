@@ -41,16 +41,14 @@ function setup() {
   obs2.y = ground.start.y - obs2.height - groundOffset;
   obs3.y = ground.start.y - obs3.height - groundOffset;
 
-  obs1.velocity = 5 * world.fps;
-  obs2.velocity = 5 * world.fps;
-  obs3.velocity = 5 * world.fps;
+  const obstaclesVelocity = 5 * world.fps;
 
   const obstacles = [obs1, obs2, obs3];
 
-  return { gravity, ground, dino, obstacles };
+  return { gravity, ground, dino, obstacles, obstaclesVelocity };
 }
 
-function update(gravity, dino, obstacles) {
+function update(gravity, dino, obstacles, obstaclesVelocity) {
   const key = r.GetKeyPressed();
 
   if (d.isJumpKeyPressed(key)) {
@@ -58,7 +56,7 @@ function update(gravity, dino, obstacles) {
   }
 
   d.updateDinoJump(dino, gravity);
-  o.moveObstacles(obstacles);
+  o.moveObstacles(obstacles, obstaclesVelocity);
 }
 
 function draw(world) {

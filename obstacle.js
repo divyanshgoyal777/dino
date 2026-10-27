@@ -14,14 +14,14 @@ function drawObstacles(obstacles) {
     }
 }
 
-function moveObstacle(obstacle) {
+function moveObstacle(obstacle, obstaclesVelocity) {
     const dt = r.GetFrameTime();
-    obstacle.x -= obstacle.velocity * dt;
+    obstacle.x -= obstaclesVelocity * dt;
 }
 
-function moveObstacles(obstacles) {
+function moveObstacles(obstacles, obstaclesVelocity) {
     for (const obs of obstacles) {
-        moveObstacle(obs);
+        moveObstacle(obs, obstaclesVelocity);
     }
 }
 

@@ -1,9 +1,8 @@
 const sketch = require("./sketch");
 
 function loop(world) {
-  console.log(world);
   while (sketch.running()) {
-    sketch.update(world.gravity, world.dino, world.obstacles);
+    sketch.update(world.gravity, world.dino, world.obstacles, world.obstaclesVelocity);
     sketch.draw(world);
   }
 }
