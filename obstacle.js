@@ -14,8 +14,21 @@ function drawObstacles(obstacles) {
     }
 }
 
+function moveObstacle(obstacle) {
+    const dt = r.GetFrameTime();
+    obstacle.x -= obstacle.velocity * dt;
+}
+
+function moveObstacles(obstacles) {
+    for (const obs of obstacles) {
+        moveObstacle(obs);
+    }
+}
+
 module.exports = {
     createObstacle,
     drawObstacle,
     drawObstacles,
+    moveObstacle,
+    moveObstacles,
 }
