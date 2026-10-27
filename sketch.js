@@ -14,7 +14,8 @@ function setup() {
   r.InitWindow(world.width, world.height, world.title);
   r.SetTargetFPS(world.fps);
 
-  const gravity = 0.7 * world.fps * world.fps;
+  // const gravity = 0.7 * world.fps * world.fps;
+  const gravity = 2160;
 
   const groundHeightDivisor = 5;
   const groundY = world.height - world.height / groundHeightDivisor;
@@ -29,9 +30,11 @@ function setup() {
   const dino = d.createDino(200, dinoY, 32, 48, r.DARKGREEN);
 
   dino.prevPos = dinoY;
-  dino.initialVelocity = 12 * world.fps;
+  // dino.initialVelocity = 12 * world.fps;
+  dino.initialVelocity = 660;
   dino.currentVelocity = dino.initialVelocity;
   dino.isJump = false;
+  // dino.totalJumpTime = 0;
 
   const obs1 = o.createObstacle(400, 32, 48, r.RED);
   const obs2 = o.createObstacle(600, 16, 32, r.RED);
@@ -63,10 +66,10 @@ function drawLogs(world) {
   const obs = world.obstacles;
 
   r.DrawText(`Dino: (${world.dino.x}, ${world.dino.y.toFixed(2)})`, 10, 420, 16, r.BLACK);
-  r.DrawText(`Velocity: ${world.dino.currentVelocity.toFixed(2)}`, 10, 450, 16, r.BLACK);
   r.DrawText(`Obstacle 1: (${obs[0].x.toFixed(2)}, ${obs[0].y})`, 200, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 2: (${obs[1].x.toFixed(2)}, ${obs[1].y})`, 450, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 3: (${obs[2].x.toFixed(2)}, ${obs[2].y})`, 700, 420, 16, r.BLACK);
+  r.DrawText(`Velocity: ${world.dino.currentVelocity.toFixed(2)}`, 10, 450, 16, r.BLACK);
   r.DrawText(`Gravity: ${world.gravity}`, 200, 450, 16, r.BLACK);
   r.DrawText(`dt: ${r.GetFrameTime()}`, 400, 450, 16, r.BLACK);
 }
