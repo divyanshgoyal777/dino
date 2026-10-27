@@ -56,7 +56,7 @@ function update(gravity, dino, obstacles, obstaclesVelocity) {
   }
 
   d.updateDinoJump(dino, gravity);
-  o.moveObstacles(obstacles, obstaclesVelocity);
+  o.updateObstacles(obstacles, obstaclesVelocity);
 }
 
 function draw(world) {

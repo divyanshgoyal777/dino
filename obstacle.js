@@ -19,7 +19,7 @@ function moveObstacle(obstacle, obstaclesVelocity) {
     obstacle.x -= obstaclesVelocity * dt;
 }
 
-function moveObstacles(obstacles, obstaclesVelocity) {
+function updateObstacles(obstacles, obstaclesVelocity) {
     for (const obs of obstacles) {
         moveObstacle(obs, obstaclesVelocity);
     }
@@ -27,8 +27,6 @@ function moveObstacles(obstacles, obstaclesVelocity) {
 
 module.exports = {
     createObstacle,
-    drawObstacle,
     drawObstacles,
-    moveObstacle,
-    moveObstacles,
+    updateObstacles,
 }
