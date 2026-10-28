@@ -49,7 +49,7 @@ function setup() {
     ground,
     dino,
     obstacles,
-    obstaclesVelocity: 5 * fps,
+    obstaclesVelocity: 300,
     isGameOver: false,
   };
 }
@@ -57,7 +57,7 @@ function setup() {
 function update(world) {
   if (world.isGameOver) return;
 
-  if (isCollision(world.dino, world.obstacles)) {
+  if (d.isCollision(world.dino, world.obstacles)) {
     world.isGameOver = true;
     return;
   }
@@ -70,36 +70,6 @@ function update(world) {
 
   d.updateDinoJump(world.dino, world.gravity);
   o.updateObstacles(world.obstacles, world.obstaclesVelocity);
-}
-
-function checkHorizontalOverlap(rect1, rect2) {
-  const rect1Right = rect1.x + rect1.width;
-  const rect2Right = rect2.x + rect2.width;
-
-  return rect1.x <= rect2Right && rect2.x <= rect1Right;
-}
-
-function checkVerticalOverlap(rect1, rect2) {
-  const rect1Bottom = rect1.y + rect1.height;
-  const rect2Bottom = rect2.y + rect2.height;
-
-  return rect1.y <= rect2Bottom && rect2.y <= rect1Bottom;
-}
-
-function checkCollisionRecs(rect1, rect2) {
-  const overlapsHorizontally = checkHorizontalOverlap(rect1, rect2);
-  const overlapsVertically = checkVerticalOverlap(rect1, rect2);
-
-  return overlapsHorizontally && overlapsVertically;
-}
-
-function isCollision(dino, obstacles) {
-  for (const obs of obstacles) {
-    if (checkCollisionRecs(dino, obs)) {
-      return true;
-    }
-  }
-  return false;
 }
 
 function drawLogs(dino, obstacles, gravity) {
@@ -117,7 +87,7 @@ function draw(world) {
   r.ClearBackground(r.WHITE);
 
   if (world.isGameOver) {
-    r.DrawText("GAME OVER!", 400, 250, 20, r.RED);
+    r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
   }
   g.drawGround(world.ground);
   d.drawDino(world.dino);
