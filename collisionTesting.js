@@ -1,4 +1,4 @@
-const d = require("./dino");
+const geometry = require("./geometry");
 
 const testCases = [
     {
@@ -54,7 +54,7 @@ function testFn(title, result, expected) {
 function testCollision(testCases) {
     for (const testCase of testCases) {
         console.log('-------------------------')
-        testFn(testCase.title, d.checkCollisionRecs(testCase.dino, testCase.obstacle), testCase.expectedResult);
+        testFn(testCase.title, geometry.checkCollisionRecs(testCase.dino, testCase.obstacle), testCase.expectedResult);
     }
 }
 

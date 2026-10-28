@@ -2,6 +2,7 @@ const r = require("raylib");
 const g = require("./ground");
 const d = require("./dino")
 const o = require("./obstacle")
+const geometry = require("./geometry")
 
 function running() {
   return !r.WindowShouldClose();
@@ -57,7 +58,7 @@ function setup() {
 function update(world) {
   if (world.isGameOver) return;
 
-  if (d.isCollision(world.dino, world.obstacles)) {
+  if (geometry.isCollision(world.dino, world.obstacles)) {
     world.isGameOver = true;
     return;
   }
