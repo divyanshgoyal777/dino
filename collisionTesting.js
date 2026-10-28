@@ -33,17 +33,27 @@ const testCases = [
     },
 ];
 
+// function test(result, expected) {
+//     if (result === expected) {
+//         console.log("✅ Passed");
+//     } else {
+//         console.log("❌ Failed");
+//         console.log("Expected:", expected);
+//         console.log("Received:", result);
+//     }
+// }
+
 function testFn(title, result, expected) {
     const isPassed = result === expected;
     const statusSymbol = isPassed ? "✅" : "❌";
-    const message = isPassed ? "" : "\nExpected:" + expected + "\nReceived:" + result;
+    const message = isPassed ? "" : `\nExpected: ${expected} \nReceived: ${result}`;
 
-    console.log(statusSymbol + " " + title + message);
+    console.log(`${statusSymbol} ${title} ${message}`);
 }
 
 function testCollision(testCases) {
     for (const testCase of testCases) {
-        console.log('-------------------')
+        console.log('-------------------------')
         testFn(testCase.title, d.checkCollisionRecs(testCase.dino, testCase.obstacle), testCase.expectedResult);
     }
 }
