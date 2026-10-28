@@ -33,16 +33,6 @@ const testCases = [
     },
 ];
 
-// function test(result, expected) {
-//     if (result === expected) {
-//         console.log("✅ Passed");
-//     } else {
-//         console.log("❌ Failed");
-//         console.log("Expected:", expected);
-//         console.log("Received:", result);
-//     }
-// }
-
 function testFn(title, result, expected) {
     const isPassed = result === expected;
     const statusSymbol = isPassed ? "✅" : "❌";

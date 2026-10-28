@@ -9,53 +9,28 @@ function running() {
 }
 
 function setup() {
-  const width = 1524;
-  const height = 500;
-  const fps = 60;
+  const WIDTH = 1524;
+  const HEIGHT = 500;
+  const FPS = 60;
 
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(width, height, "Dino");
-  r.SetTargetFPS(fps);
+  r.InitWindow(WIDTH, HEIGHT, "Dino");
+  r.SetTargetFPS(FPS);
 
   const gravity = 2160;
-  const groundY = height * 0.8;
 
-  const ground = g.createGround(0, groundY, width, groundY, 6, r.BLACK);
-
-  const groundOffset = ground.thickness * 0.4;
-  const dinoHeight = 48;
-  const dinoY = groundY - dinoHeight - groundOffset;
-
-  const dino = d.createDino(200, dinoY, 32, dinoHeight, r.DARKGREEN);
-
-  dino.initialY = dinoY;
-  dino.initialVelocity = 660;
-  dino.currentVelocity = dino.initialVelocity;
-  dino.isJump = false;
-
+  const ground = g.createGround(0, HEIGHT, WIDTH, 6, r.BLACK);
+  const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 660, false, r.DARKGREEN);
   const obstacles = [
-    o.createObstacle(450, 32, 48, r.RED),
-    o.createObstacle(650, 32, 48, r.RED),
-    o.createObstacle(900, 32, 48, r.RED),
-    o.createObstacle(1200, 32, 48, r.RED),
-    o.createObstacle(1400, 32, 48, r.RED),
-    o.createObstacle(1600, 32, 48, r.RED),
+    o.createObstacle(450, 32, 48, ground.start.y, ground.groundOffset, r.RED),
+    o.createObstacle(650, 32, 48, ground.start.y, ground.groundOffset, r.RED),
+    o.createObstacle(900, 32, 48, ground.start.y, ground.groundOffset, r.RED),
+    o.createObstacle(1200, 32, 48, ground.start.y, ground.groundOffset, r.RED),
+    o.createObstacle(1400, 32, 48, ground.start.y, ground.groundOffset, r.RED),
+    o.createObstacle(1600, 32, 48, ground.start.y, ground.groundOffset, r.RED),
   ];
 
-  for (const obstacle of obstacles) {
-    obstacle.y = groundY - obstacle.height - groundOffset;
-  }
-
-  return {
-    width,
-    height,
-    gravity,
-    ground,
-    dino,
-    obstacles,
-    obstaclesVelocity: 300,
-    isGameOver: false,
-  };
+  return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, obstaclesVelocity: 300, isGameOver: false, };
 }
 
 function update(world) {
@@ -73,8 +48,9 @@ function update(world) {
   }
 
   const dt = r.GetFrameTime();
+
   d.updateDinoJump(world.dino, world.gravity, dt);
-  o.updateObstacles(world.obstacles, world.obstaclesVelocity, world.width, dt);
+  o.updateObstacles(world.obstacles, world.obstaclesVelocity, world.WIDTH, dt);
 }
 
 function drawLogs(dino, obstacles, gravity) {

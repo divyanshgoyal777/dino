@@ -1,17 +1,20 @@
 const r = require("raylib");
 
-function createGround(startX, startY, endX, endY, thickness, color) {
+function createGround(startX, screenHeight, endX, thickness, color) {
+    const groundY = screenHeight * 0.8;
+
     return {
         start: {
             x: startX,
-            y: startY,
+            y: groundY,
         },
         end: {
             x: endX,
-            y: endY,
+            y: groundY,
         },
         thickness,
         color,
+        groundOffset: thickness * 0.4,
     };
 }
 

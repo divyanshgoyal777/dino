@@ -1,7 +1,9 @@
 const r = require("raylib");
 
-function createObstacle(x, width, height, color) {
-    return { x, width, height, color };
+function createObstacle(x, width, height, groundY, groundOffset, color) {
+    const y = groundY - height - groundOffset;
+
+    return { x, y: y, width, height, color };
 }
 
 function drawObstacle(obstacle, color) {
@@ -15,11 +17,11 @@ function drawObstacles(obstacles) {
 }
 
 function resetObstacleX(obstacle, screenWidth) {
-    if (obstacle.x + obstacle.width <= 0) obstacle.x = screenWidth;
+    obstacle.x = screenWidth;
 }
 
 function moveObstacle(obstacle, obstaclesVelocity, screenWidth, dt) {
-    resetObstacleX(obstacle, screenWidth);
+    if (obstacle.x + obstacle.width <= 0) resetObstacleX(obstacle, screenWidth);
     obstacle.x -= obstaclesVelocity * dt;
 }
 

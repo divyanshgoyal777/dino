@@ -1,7 +1,18 @@
 const r = require("raylib");
 
-function createDino(x, y, width, height, color) {
-    return { x, y, width, height, color };
+function createDino(x, width, height, groundY, groundOffset, velocity, isJump, color) {
+    const y = groundY - height - groundOffset;
+
+    return {
+        x,
+        y, width,
+        height,
+        initialY: y,
+        initialVelocity: velocity,
+        currentVelocity: velocity,
+        isJump,
+        color,
+    };
 }
 
 function drawDino(dino) {
@@ -13,9 +24,7 @@ function startJump(dino) {
 }
 
 function updateDinoJump(dino, gravity, dt) {
-    if (dino.isJump) {
-        jumpDino(dino, gravity, dt);
-    }
+    if (dino.isJump) jumpDino(dino, gravity, dt);
 }
 
 function isJumpKeyPressed(key) {
