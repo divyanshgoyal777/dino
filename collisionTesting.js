@@ -1,22 +1,5 @@
 const d = require("./dino");
 
-function test(result, expected) {
-    if (result === expected) {
-        console.log("✅ Passed");
-    } else {
-        console.log("❌ Failed");
-        console.log("Expected:", expected);
-        console.log("Received:", result);
-    }
-}
-
-function isCollision(testCases) {
-    for (const testCase of testCases) {
-        console.log(testCase.title);
-        test(d.checkCollisionRecs(testCase.dino, testCase.obstacle), testCase.expectedResult);
-    }
-}
-
 const testCases = [
     {
         title: "No collision",
@@ -48,6 +31,21 @@ const testCases = [
         obstacle: { x: 100, y: 100, width: 50, height: 50 },
         expectedResult: true,
     },
-]
+];
 
-isCollision(testCases);
+function testFn(title, result, expected) {
+    const isPassed = result === expected;
+    const statusSymbol = isPassed ? "✅" : "❌";
+    const message = isPassed ? "" : "\nExpected:" + expected + "\nReceived:" + result;
+
+    console.log(statusSymbol + " " + title + message);
+}
+
+function testCollision(testCases) {
+    for (const testCase of testCases) {
+        console.log('-------------------')
+        testFn(testCase.title, d.checkCollisionRecs(testCase.dino, testCase.obstacle), testCase.expectedResult);
+    }
+}
+
+testCollision(testCases);
