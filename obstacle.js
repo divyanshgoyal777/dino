@@ -14,14 +14,18 @@ function drawObstacles(obstacles) {
     }
 }
 
-function moveObstacle(obstacle, obstaclesVelocity) {
-    const dt = r.GetFrameTime();
+function resetObstacleX(obstacle, screenWidth) {
+    if (obstacle.x + obstacle.width <= 0) obstacle.x = screenWidth;
+}
+
+function moveObstacle(obstacle, obstaclesVelocity, screenWidth, dt) {
+    resetObstacleX(obstacle, screenWidth);
     obstacle.x -= obstaclesVelocity * dt;
 }
 
-function updateObstacles(obstacles, obstaclesVelocity) {
+function updateObstacles(obstacles, obstaclesVelocity, screenWidth, dt) {
     for (const obs of obstacles) {
-        moveObstacle(obs, obstaclesVelocity);
+        moveObstacle(obs, obstaclesVelocity, screenWidth, dt);
     }
 }
 

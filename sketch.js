@@ -9,7 +9,7 @@ function running() {
 }
 
 function setup() {
-  const width = 1024;
+  const width = 1524;
   const height = 500;
   const fps = 60;
 
@@ -34,9 +34,12 @@ function setup() {
   dino.isJump = false;
 
   const obstacles = [
-    o.createObstacle(400, 32, 48, r.RED),
-    o.createObstacle(600, 16, 32, r.RED),
-    o.createObstacle(700, 48, 64, r.RED),
+    o.createObstacle(450, 32, 48, r.RED),
+    o.createObstacle(650, 32, 48, r.RED),
+    o.createObstacle(900, 32, 48, r.RED),
+    o.createObstacle(1200, 32, 48, r.RED),
+    o.createObstacle(1400, 32, 48, r.RED),
+    o.createObstacle(1600, 32, 48, r.RED),
   ];
 
   for (const obstacle of obstacles) {
@@ -69,8 +72,9 @@ function update(world) {
     d.startJump(world.dino);
   }
 
-  d.updateDinoJump(world.dino, world.gravity);
-  o.updateObstacles(world.obstacles, world.obstaclesVelocity);
+  const dt = r.GetFrameTime();
+  d.updateDinoJump(world.dino, world.gravity, dt);
+  o.updateObstacles(world.obstacles, world.obstaclesVelocity, world.width, dt);
 }
 
 function drawLogs(dino, obstacles, gravity) {

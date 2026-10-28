@@ -12,9 +12,9 @@ function startJump(dino) {
     dino.isJump = true;
 }
 
-function updateDinoJump(dino, gravity) {
+function updateDinoJump(dino, gravity, dt) {
     if (dino.isJump) {
-        jumpDino(dino, gravity);
+        jumpDino(dino, gravity, dt);
     }
 }
 
@@ -34,10 +34,9 @@ function resetDino(dino) {
     }
 }
 
-function jumpDino(dino, gravity) {
+function jumpDino(dino, gravity, dt) {
     if (!dino.isJump) return;
 
-    const dt = r.GetFrameTime();
     dino.currentVelocity -= gravity * dt;
     dino.y -= dino.currentVelocity * dt;
 
