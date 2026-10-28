@@ -27,7 +27,7 @@ function setup() {
 
   const dino = d.createDino(200, dinoY, 32, dinoHeight, r.DARKGREEN);
 
-  dino.prevPos = dinoY;
+  dino.initialY = dinoY;
   dino.initialVelocity = 660;
   dino.currentVelocity = dino.initialVelocity;
   dino.isJump = false;
@@ -87,14 +87,14 @@ function draw(world) {
   r.ClearBackground(r.WHITE);
 
   if (world.isGameOver) {
-    r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
+    r.DrawText("GAME OVER!", 300, 200, 60, r.RED)
   }
+
   g.drawGround(world.ground);
   d.drawDino(world.dino);
   o.drawObstacles(world.obstacles);
 
   drawLogs(world.dino, world.obstacles, world.gravity);
-
 
   r.EndDrawing();
 }

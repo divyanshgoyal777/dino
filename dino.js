@@ -27,8 +27,8 @@ function isJumpKeyPressed(key) {
 }
 
 function resetDino(dino) {
-    if (dino.y >= dino.prevPos) {
-        dino.y = dino.prevPos;
+    if (dino.y >= dino.initialY) {
+        dino.y = dino.initialY;
         dino.currentVelocity = dino.initialVelocity;
         dino.isJump = false;
     }
@@ -67,9 +67,7 @@ function checkCollisionRecs(rect1, rect2) {
 
 function isCollision(dino, obstacles) {
     for (const obs of obstacles) {
-        if (checkCollisionRecs(dino, obs)) {
-            return true;
-        }
+        if (checkCollisionRecs(dino, obs)) return true;
     }
     return false;
 }
@@ -80,5 +78,6 @@ module.exports = {
     startJump,
     isJumpKeyPressed,
     updateDinoJump,
+    checkCollisionRecs,
     isCollision,
 }

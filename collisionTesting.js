@@ -1,0 +1,53 @@
+const d = require("./dino");
+
+function test(result, expected) {
+    if (result === expected) {
+        console.log("✅ Passed");
+    } else {
+        console.log("❌ Failed");
+        console.log("Expected:", expected);
+        console.log("Received:", result);
+    }
+}
+
+function isCollision(testCases) {
+    for (const testCase of testCases) {
+        console.log(testCase.title);
+        test(d.checkCollisionRecs(testCase.dino, testCase.obstacle), testCase.expectedResult);
+    }
+}
+
+const testCases = [
+    {
+        title: "No collision",
+        dino: { x: 100, y: 100, width: 100, height: 100 },
+        obstacle: { x: 250, y: 100, width: 50, height: 100 },
+        expectedResult: false,
+    },
+    {
+        title: "Collision from right",
+        dino: { x: 100, y: 100, width: 100, height: 100 },
+        obstacle: { x: 200, y: 100, width: 50, height: 100 },
+        expectedResult: true,
+    },
+    {
+        title: "Collision from left",
+        dino: { x: 100, y: 100, width: 100, height: 100 },
+        obstacle: { x: 50, y: 100, width: 50, height: 100 },
+        expectedResult: true,
+    },
+    {
+        title: "Collision from top",
+        dino: { x: 100, y: 200, width: 100, height: 100 },
+        obstacle: { x: 100, y: 100, width: 50, height: 100 },
+        expectedResult: true,
+    },
+    {
+        title: "Collision from bottom",
+        dino: { x: 100, y: 0, width: 100, height: 100 },
+        obstacle: { x: 100, y: 100, width: 50, height: 50 },
+        expectedResult: true,
+    },
+]
+
+isCollision(testCases);
