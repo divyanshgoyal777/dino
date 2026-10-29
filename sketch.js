@@ -61,15 +61,16 @@ function draw(world) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  if (world.isGameOver) {
-    r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
-  }
 
   g.drawGround(world.ground);
   o.drawObstacles(world.obstacles);
   d.drawDino(world.dino);
 
   drawLogs(world.dino, world.obstacles, world.gravity);
+
+  if (world.isGameOver) {
+    r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
+  }
 
   r.EndDrawing();
 }

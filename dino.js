@@ -32,7 +32,7 @@ function isJumpKeyPressed(key) {
     const spacebarKey = 32;
     const upArrowKey = 265;
 
-    return key === wKey || key === spacebarKey || key === upArrowKey;
+    return [wKey, spacebarKey, upArrowKey].includes(key);
 }
 
 function resetDino(dino) {
