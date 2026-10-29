@@ -1,24 +1,42 @@
 const geometry = require("./geometry");
 
-function test(title, result, expected) {
-    const isPassed = areEqual(result, expected);
-    const symbol = isPassed ? "✅" : "❌";
-    const message = isPassed ? "" : `\nExpected: ${expected} \nReceived: ${result}`;
-
-    console.log(`${symbol} ${title} ${message}`);
-}
-
 function areEqual(result, expected) {
     return result === expected;
 }
 
+function getSymbol(isPassed) {
+    return isPassed ? "✅" : "❌";
+}
+
+function getMessage(isPassed, result, expected) {
+    return isPassed ? "" : `\nExpected: ${expected} \nActual: ${result}`;
+}
+
+function formatMessage(symbol, title, message) {
+    return `${symbol} ${title} ${message}`;
+}
+
+function test(title, result, expected) {
+    const isPassed = areEqual(result, expected);
+    const symbol = getSymbol(isPassed);
+    const message = getMessage(isPassed, result, expected);
+    const formattedMessage = formatMessage(symbol, title, message);
+
+    return formattedMessage;
+}
+
+function getSeparator() {
+    return '------------------------';
+}
+
 function runTestCases(testCases) {
-    const separator = '-------------------------';
+    const separator = getSeparator();
     for (const testCase of testCases) {
         console.log(separator);
 
         const result = geometry.checkCollisionRecs(testCase.dino, testCase.obstacle);
-        test(testCase.title, result, testCase.expectedResult);
+        const testResult = test(testCase.title, result, testCase.expectedResult);
+        console.log(testResult);
     }
 }
 
