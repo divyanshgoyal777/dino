@@ -1,15 +1,15 @@
 const r = require("raylib");
 const g = require("./ground");
-const d = require("./dino")
-const o = require("./obstacle")
-const geometry = require("./geometry")
+const d = require("./dino");
+const o = require("./obstacle");
+const geometry = require("./geometry");
 
 function running() {
   return !r.WindowShouldClose();
 }
 
 function setup() {
-  const WIDTH = 1524;
+  const WIDTH = 950;
   const HEIGHT = 500;
   const FPS = 60;
 
@@ -17,18 +17,11 @@ function setup() {
   r.InitWindow(WIDTH, HEIGHT, "Dino");
   r.SetTargetFPS(FPS);
 
-  const gravity = 2160;
+  const gravity = 2460;
 
   const ground = g.createGround(0, HEIGHT, WIDTH, 6, r.BLACK);
-  const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 660, false, r.DARKGREEN);
-  const obstacles = [
-    o.createObstacle(450, 32, 48, ground.start.y, ground.groundOffset, r.RED),
-    o.createObstacle(650, 32, 48, ground.start.y, ground.groundOffset, r.RED),
-    o.createObstacle(900, 32, 48, ground.start.y, ground.groundOffset, r.RED),
-    o.createObstacle(1200, 32, 48, ground.start.y, ground.groundOffset, r.RED),
-    o.createObstacle(1400, 32, 48, ground.start.y, ground.groundOffset, r.RED),
-    o.createObstacle(1600, 32, 48, ground.start.y, ground.groundOffset, r.RED),
-  ];
+  const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 760, false, r.DARKGREEN);
+  const obstacles = o.createObstacles(4, WIDTH, ground.start.y, ground.groundOffset);
 
   return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, obstaclesVelocity: 300, isGameOver: false, };
 }
@@ -50,14 +43,15 @@ function update(world) {
   const dt = r.GetFrameTime();
 
   d.updateDinoJump(world.dino, world.gravity, dt);
-  o.updateObstacles(world.obstacles, world.obstaclesVelocity, world.WIDTH, dt);
+  o.updateObstacles(world.obstacles, world.obstaclesVelocity, dt);
+  o.recycleObstacles(world.obstacles, world.ground);
 }
 
 function drawLogs(dino, obstacles, gravity) {
   r.DrawText(`Dino: (${dino.x}, ${dino.y.toFixed(2)})`, 10, 420, 16, r.BLACK);
-  r.DrawText(`Obstacle 1: (${obstacles[0].x.toFixed(2)}, ${obstacles[0].y})`, 200, 420, 16, r.BLACK);
-  r.DrawText(`Obstacle 2: (${obstacles[1].x.toFixed(2)}, ${obstacles[1].y})`, 450, 420, 16, r.BLACK);
-  r.DrawText(`Obstacle 3: (${obstacles[2].x.toFixed(2)}, ${obstacles[2].y})`, 700, 420, 16, r.BLACK);
+  r.DrawText(`Obstacle 1: (${obstacles[0].x.toFixed(2)}, ${obstacles[0].y.toFixed(2)})`, 200, 420, 16, r.BLACK);
+  r.DrawText(`Obstacle 2: (${obstacles[1].x.toFixed(2)}, ${obstacles[1].y.toFixed(2)})`, 450, 420, 16, r.BLACK);
+  r.DrawText(`Obstacle 3: (${obstacles[2].x.toFixed(2)}, ${obstacles[2].y.toFixed(2)})`, 700, 420, 16, r.BLACK);
   r.DrawText(`Velocity: ${dino.currentVelocity.toFixed(2)}`, 10, 450, 16, r.BLACK);
   r.DrawText(`Gravity: ${gravity}`, 200, 450, 16, r.BLACK);
   r.DrawText(`dt: ${r.GetFrameTime()}`, 400, 450, 16, r.BLACK);
@@ -68,7 +62,7 @@ function draw(world) {
   r.ClearBackground(r.WHITE);
 
   if (world.isGameOver) {
-    r.DrawText("GAME OVER!", 300, 200, 60, r.RED)
+    r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
   }
 
   g.drawGround(world.ground);

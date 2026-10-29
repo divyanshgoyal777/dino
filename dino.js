@@ -58,4 +58,4 @@ module.exports = {
     startJump,
     isJumpKeyPressed,
     updateDinoJump,
-}
+};

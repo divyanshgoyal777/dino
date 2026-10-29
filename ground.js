@@ -25,4 +25,4 @@ function drawGround(ground) {
 module.exports = {
     createGround,
     drawGround,
-}
+};
