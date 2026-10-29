@@ -11,7 +11,7 @@ function running() {
 function setup() {
   const WIDTH = 1000;
   const HEIGHT = 500;
-  const FPS = 140;
+  const FPS = 60;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, "Dino");

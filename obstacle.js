@@ -5,9 +5,9 @@ function getRandom(min, max) {
 }
 
 function createObstacle(x, width, height, groundY, groundOffset, velocity, color) {
-    const obsY = groundY - height - groundOffset;
+    const obstacleY = groundY - height - groundOffset;
 
-    return { x, y: obsY, width, height, velocity, color };
+    return { x, y: obstacleY, width, height, velocity, color };
 }
 
 function createObstacles(n, screenWidth, groundY, groundOffset, velocity, color) {
@@ -21,7 +21,8 @@ function createObstacles(n, screenWidth, groundY, groundOffset, velocity, color)
 
         obstacles.push(createObstacle(nextX, width, height, groundY, groundOffset, velocity, color));
 
-        nextX += width + getRandom(180, 350);
+        const gap = getRandom(180, 350);
+        nextX += width + gap;
     }
 
     return obstacles;
@@ -32,8 +33,8 @@ function drawObstacle(obstacle, color) {
 }
 
 function drawObstacles(obstacles) {
-    for (const obs of obstacles) {
-        drawObstacle(obs, obs.color);
+    for (const obstacle of obstacles) {
+        drawObstacle(obstacle, obstacle.color);
     }
 }
 
@@ -42,8 +43,8 @@ function moveObstacle(obstacle, dt) {
 }
 
 function updateObstacles(obstacles, dt) {
-    for (const obs of obstacles) {
-        moveObstacle(obs, dt);
+    for (const obstacle of obstacles) {
+        moveObstacle(obstacle, dt);
     }
 }
 
