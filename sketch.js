@@ -9,21 +9,21 @@ function running() {
 }
 
 function setup() {
-  const WIDTH = 950;
+  const WIDTH = 1000;
   const HEIGHT = 500;
-  const FPS = 60;
+  const FPS = 140;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, "Dino");
   r.SetTargetFPS(FPS);
 
-  const gravity = 2460;
+  const gravity = 2160;
 
   const ground = g.createGround(0, HEIGHT, WIDTH, 6, r.BLACK);
   const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 760, false, r.DARKGREEN);
-  const obstacles = o.createObstacles(4, WIDTH, ground.start.y, ground.groundOffset, r.RED);
+  const obstacles = o.createObstacles(4, WIDTH, ground.start.y, ground.groundOffset, 300, r.RED);
 
-  return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, obstaclesVelocity: 300, isGameOver: false };
+  return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, isGameOver: false };
 }
 
 function update(world) {
@@ -43,7 +43,7 @@ function update(world) {
   const dt = r.GetFrameTime();
 
   d.updateDinoJump(world.dino, world.gravity, dt);
-  o.updateObstacles(world.obstacles, world.obstaclesVelocity, dt);
+  o.updateObstacles(world.obstacles, dt);
   o.recycleObstacles(world.obstacles, world.ground);
 }
 
@@ -66,8 +66,8 @@ function draw(world) {
   }
 
   g.drawGround(world.ground);
-  d.drawDino(world.dino);
   o.drawObstacles(world.obstacles);
+  d.drawDino(world.dino);
 
   drawLogs(world.dino, world.obstacles, world.gravity);
 

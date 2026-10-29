@@ -1,22 +1,27 @@
 const r = require("raylib");
 
-function createObstacle(x, width, height, groundY, groundOffset, color) {
-    const y = groundY - height - groundOffset;
-
-    return { x, y: y, width, height, color };
+function getRandom(min, max) {
+    return Math.floor(Math.random() * (max - min) + min);
 }
 
-function createObstacles(n, screenWidth, groundY, groundOffset, color) {
+function createObstacle(x, width, height, groundY, groundOffset, velocity, color) {
+    const obsY = groundY - height - groundOffset;
+
+    return { x, y: obsY, width, height, velocity, color };
+}
+
+function createObstacles(n, screenWidth, groundY, groundOffset, velocity, color) {
     const obstacles = [];
+    const pixelGrid = 16;
     let nextX = screenWidth + 100;
 
     for (let i = 0; i < n; i++) {
-        const width = 20 + Math.random() * 25;
-        const height = 32 + Math.random() * 28;
+        const width = getRandom(1, 4) * pixelGrid;
+        const height = getRandom(1, 4) * pixelGrid;
 
-        obstacles.push(createObstacle(nextX, width, height, groundY, groundOffset, color));
+        obstacles.push(createObstacle(nextX, width, height, groundY, groundOffset, velocity, color));
 
-        nextX += width + 180 + Math.random() * 170;
+        nextX += width + getRandom(180, 350);
     }
 
     return obstacles;
@@ -32,17 +37,19 @@ function drawObstacles(obstacles) {
     }
 }
 
-function moveObstacle(obstacle, obstaclesVelocity, dt) {
-    obstacle.x -= obstaclesVelocity * dt;
+function moveObstacle(obstacle, dt) {
+    obstacle.x -= obstacle.velocity * dt;
 }
 
-function updateObstacles(obstacles, obstaclesVelocity, dt) {
+function updateObstacles(obstacles, dt) {
     for (const obs of obstacles) {
-        moveObstacle(obs, obstaclesVelocity, dt);
+        moveObstacle(obs, dt);
     }
 }
 
 function recycleObstacles(obstacles, ground) {
+    const pixelGrid = 16;
+
     for (const obstacle of obstacles) {
         if (obstacle.x + obstacle.width < 0) {
             let rightmostX = 0;
@@ -51,9 +58,9 @@ function recycleObstacles(obstacles, ground) {
                 rightmostX = Math.max(rightmostX, other.x + other.width);
             }
 
-            const gap = 180 + Math.random() * 170;
-            const width = 20 + Math.random() * 25;
-            const height = 32 + Math.random() * 28;
+            const gap = getRandom(180, 350);
+            const width = getRandom(1, 4) * pixelGrid;
+            const height = getRandom(1, 4) * pixelGrid;
 
             obstacle.x = rightmostX + gap;
             obstacle.width = width;
