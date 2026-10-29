@@ -21,9 +21,9 @@ function setup() {
 
   const ground = g.createGround(0, HEIGHT, WIDTH, 6, r.BLACK);
   const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 760, false, r.DARKGREEN);
-  const obstacles = o.createObstacles(4, WIDTH, ground.start.y, ground.groundOffset);
+  const obstacles = o.createObstacles(4, WIDTH, ground.start.y, ground.groundOffset, r.RED);
 
-  return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, obstaclesVelocity: 300, isGameOver: false, };
+  return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, obstaclesVelocity: 300, isGameOver: false };
 }
 
 function update(world) {

@@ -6,7 +6,7 @@ function createObstacle(x, width, height, groundY, groundOffset, color) {
     return { x, y: y, width, height, color };
 }
 
-function createObstacles(n, screenWidth, groundY, groundOffset) {
+function createObstacles(n, screenWidth, groundY, groundOffset, color) {
     const obstacles = [];
     let nextX = screenWidth + 100;
 
@@ -14,7 +14,7 @@ function createObstacles(n, screenWidth, groundY, groundOffset) {
         const width = 20 + Math.random() * 25;
         const height = 32 + Math.random() * 28;
 
-        obstacles.push(createObstacle(nextX, width, height, groundY, groundOffset, r.RED));
+        obstacles.push(createObstacle(nextX, width, height, groundY, groundOffset, color));
 
         nextX += width + 180 + Math.random() * 170;
     }
