@@ -21,7 +21,7 @@ function setup() {
 
   const ground = g.createGround(0, HEIGHT, WIDTH, 6, r.BLACK);
   const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 760, false, r.DARKGREEN);
-  const obstacles = o.createObstacles(4, WIDTH, ground.start.y, ground.groundOffset, 300, r.RED);
+  const obstacles = o.createObstacles(5, WIDTH, ground.start.y, ground.groundOffset, 300, 16, r.RED);
 
   return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, isGameOver: false };
 }
@@ -43,8 +43,7 @@ function update(world) {
   const dt = r.GetFrameTime();
 
   d.updateDinoJump(world.dino, world.gravity, dt);
-  o.updateObstacles(world.obstacles, dt);
-  o.recycleObstacles(world.obstacles, world.ground);
+  o.updateObstacles(world.obstacles, world.ground, dt);
 }
 
 function drawLogs(dino, obstacles, gravity) {
