@@ -5,11 +5,12 @@ function createDino(x, width, height, groundY, groundOffset, velocity, isJump, c
 
     return {
         x,
-        y, width,
+        y,
+        width,
         height,
         initialY: y,
-        initialVelocity: velocity,
-        currentVelocity: velocity,
+        initialVelocity: { x: 0, y: 0 },
+        currentVelocity: { x: 0, y: velocity },
         isJump,
         color,
     };
@@ -20,7 +21,11 @@ function drawDino(dino) {
 }
 
 function startJump(dino) {
-    dino.isJump = true;
+    if (!dino.isJump) {
+        dino.isJump = true;
+        dino.initialVelocity.x = dino.currentVelocity.x;
+        dino.initialVelocity.y = dino.currentVelocity.y;
+    }
 }
 
 function updateDinoJump(dino, gravity, dt) {
@@ -38,7 +43,8 @@ function isJumpKeyPressed(key) {
 function resetDino(dino) {
     if (dino.y >= dino.initialY) {
         dino.y = dino.initialY;
-        dino.currentVelocity = dino.initialVelocity;
+        dino.initialVelocity.x = 0;
+        dino.initialVelocity.y = 0;
         dino.isJump = false;
     }
 }
@@ -46,8 +52,11 @@ function resetDino(dino) {
 function jumpDino(dino, gravity, dt) {
     if (!dino.isJump) return;
 
-    dino.currentVelocity -= gravity * dt;
-    dino.y -= dino.currentVelocity * dt;
+    dino.initialVelocity.x += gravity.x * dt;
+    dino.initialVelocity.y += gravity.y * dt;
+
+    dino.x += dino.initialVelocity.x * dt;
+    dino.y += dino.initialVelocity.y * dt;
 
     resetDino(dino);
 }

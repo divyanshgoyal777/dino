@@ -17,10 +17,10 @@ function setup() {
   r.InitWindow(WIDTH, HEIGHT, "Dino");
   r.SetTargetFPS(FPS);
 
-  const gravity = 2160;
+  const gravity = { x: 0, y: 2160 };
 
   const ground = g.createGround(0, HEIGHT, WIDTH, 6, r.BLACK);
-  const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, 760, false, r.DARKGREEN);
+  const dino = d.createDino(200, 32, 48, ground.start.y, ground.groundOffset, -760, false, r.DARKGREEN);
   const obstacles = o.createObstacles(5, WIDTH, ground.start.y, ground.groundOffset, 300, 16, r.RED);
 
   return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, isGameOver: false };
@@ -51,7 +51,7 @@ function drawLogs(dino, obstacles, gravity) {
   r.DrawText(`Obstacle 1: (${obstacles[0].x.toFixed(2)}, ${obstacles[0].y.toFixed(2)})`, 200, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 2: (${obstacles[1].x.toFixed(2)}, ${obstacles[1].y.toFixed(2)})`, 450, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 3: (${obstacles[2].x.toFixed(2)}, ${obstacles[2].y.toFixed(2)})`, 700, 420, 16, r.BLACK);
-  r.DrawText(`Velocity: ${dino.currentVelocity.toFixed(2)}`, 10, 450, 16, r.BLACK);
+  r.DrawText(`Velocity: ${dino.currentVelocity.y.toFixed(2)}`, 10, 450, 16, r.BLACK);
   r.DrawText(`Gravity: ${gravity}`, 200, 450, 16, r.BLACK);
   r.DrawText(`dt: ${r.GetFrameTime()}`, 400, 450, 16, r.BLACK);
 }

@@ -7,7 +7,7 @@ function getRandom(min, max) {
 function createObstacle(x, width, height, groundY, groundOffset, velocity, pixelGrid, color) {
     const obstacleY = groundY - height - groundOffset;
 
-    return { x, y: obstacleY, width, height, velocity, pixelGrid, color };
+    return { x, y: obstacleY, width, height, velocity: { x: velocity, y: 0 }, pixelGrid, color };
 }
 
 function createObstacles(n, screenWidth, groundY, groundOffset, velocity, pixelGrid, color) {
@@ -38,7 +38,7 @@ function drawObstacles(obstacles) {
 }
 
 function moveObstacle(obstacle, dt) {
-    obstacle.x -= obstacle.velocity * dt;
+    obstacle.x -= obstacle.velocity.x * dt;
 }
 
 function updateObstacles(obstacles, ground, dt) {
