@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-function createGround(startX, screenHeight, endX, thickness, color) {
+const createGround = function (startX, screenHeight, endX, thickness, color) {
     const groundY = screenHeight * 0.8;
 
     return {
@@ -16,11 +16,11 @@ function createGround(startX, screenHeight, endX, thickness, color) {
         color,
         groundOffset: thickness * 0.4,
     };
-}
+};
 
-function drawGround(ground) {
+const drawGround = function (ground) {
     r.DrawLineEx(ground.start, ground.end, ground.thickness, ground.color);
-}
+};
 
 module.exports = {
     createGround,
