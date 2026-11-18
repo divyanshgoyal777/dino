@@ -1,16 +1,16 @@
 const r = require("raylib");
 
-function getRandom(min, max) {
+const getRandom = function (min, max) {
     return Math.floor(Math.random() * (max - min) + min);
-}
+};
 
-function createObstacle(x, width, height, groundY, groundOffset, velocity, pixelGrid, color) {
+const createObstacle = function (x, width, height, groundY, groundOffset, velocity, pixelGrid, color) {
     const obstacleY = groundY - height - groundOffset;
 
     return { x, y: obstacleY, width, height, velocity: { x: velocity, y: 0 }, pixelGrid, color };
-}
+};
 
-function createObstacles(n, screenWidth, groundY, groundOffset, velocity, pixelGrid, color) {
+const createObstacles = function (n, screenWidth, groundY, groundOffset, velocity, pixelGrid, color) {
     const obstacles = [];
     let nextX = screenWidth + 100;
 
@@ -25,31 +25,23 @@ function createObstacles(n, screenWidth, groundY, groundOffset, velocity, pixelG
     }
 
     return obstacles;
-}
+};
 
-function drawObstacle(obstacle, color) {
+const drawObstacle = function (obstacle, color) {
     r.DrawRectangleRec(obstacle, color);
-}
+};
 
-function drawObstacles(obstacles) {
+const drawObstacles = function (obstacles) {
     for (const obstacle of obstacles) {
         drawObstacle(obstacle, obstacle.color);
     }
-}
+};
 
-function moveObstacle(obstacle, dt) {
+const moveObstacle = function (obstacle, dt) {
     obstacle.x -= obstacle.velocity.x * dt;
-}
+};
 
-function updateObstacles(obstacles, ground, dt) {
-    for (const obstacle of obstacles) {
-        moveObstacle(obstacle, dt);
-    }
-
-    recycleObstacles(obstacles, ground);
-}
-
-function recycleObstacles(obstacles, ground) {
+const recycleObstacles = function (obstacles, ground) {
     for (const obstacle of obstacles) {
         if (obstacle.x + obstacle.width < 0) {
             obstacles.shift();
@@ -62,7 +54,15 @@ function recycleObstacles(obstacles, ground) {
             obstacles.push(createObstacle(lastObstacle.x + gap, width, height, ground.start.y, ground.groundOffset, 300, 16, r.RED));
         }
     }
-}
+};
+
+const updateObstacles = function (obstacles, ground, dt) {
+    for (const obstacle of obstacles) {
+        moveObstacle(obstacle, dt);
+    }
+
+    recycleObstacles(obstacles, ground);
+};
 
 module.exports = {
     createObstacle,
