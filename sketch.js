@@ -4,11 +4,11 @@ const d = require("./dino");
 const o = require("./obstacle");
 const geometry = require("./geometry");
 
-function running() {
+const running = function () {
   return !r.WindowShouldClose();
-}
+};
 
-function setup() {
+const setup = function () {
   const WIDTH = 1000;
   const HEIGHT = 500;
   const FPS = 60;
@@ -24,9 +24,9 @@ function setup() {
   const obstacles = o.createObstacles(5, WIDTH, ground.start.y, ground.groundOffset, 300, 16, r.RED);
 
   return { WIDTH, HEIGHT, gravity, ground, dino, obstacles, isGameOver: false };
-}
+};
 
-function update(world) {
+const update = function (world) {
   if (world.isGameOver) return;
 
   if (geometry.isCollision(world.dino, world.obstacles)) {
@@ -44,9 +44,9 @@ function update(world) {
 
   d.updateDinoJump(world.dino, world.gravity, dt);
   o.updateObstacles(world.obstacles, world.ground, dt);
-}
+};
 
-function drawLogs(dino, obstacles, gravity) {
+const drawLogs = function (dino, obstacles, gravity) {
   r.DrawText(`Dino: (${dino.x}, ${dino.y.toFixed(2)})`, 10, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 1: (${obstacles[0].x.toFixed(2)}, ${obstacles[0].y.toFixed(2)})`, 200, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 2: (${obstacles[1].x.toFixed(2)}, ${obstacles[1].y.toFixed(2)})`, 450, 420, 16, r.BLACK);
@@ -54,12 +54,11 @@ function drawLogs(dino, obstacles, gravity) {
   r.DrawText(`Velocity: ${dino.currentVelocity.y.toFixed(2)}`, 10, 450, 16, r.BLACK);
   r.DrawText(`Gravity: ${gravity}`, 200, 450, 16, r.BLACK);
   r.DrawText(`dt: ${r.GetFrameTime()}`, 400, 450, 16, r.BLACK);
-}
+};
 
-function draw(world) {
+const draw = function (world) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
-
 
   g.drawGround(world.ground);
   o.drawObstacles(world.obstacles);
@@ -72,11 +71,11 @@ function draw(world) {
   }
 
   r.EndDrawing();
-}
+};
 
-function teardown() {
+const teardown = function () {
   r.CloseWindow();
-}
+};
 
 module.exports = {
   running,
