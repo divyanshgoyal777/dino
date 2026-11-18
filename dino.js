@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-function createDino(x, width, height, groundY, groundOffset, velocity, isJump, color) {
+const createDino = function (x, width, height, groundY, groundOffset, velocity, isJump, color) {
     const y = groundY - height - groundOffset;
 
     return {
@@ -14,42 +14,30 @@ function createDino(x, width, height, groundY, groundOffset, velocity, isJump, c
         isJump,
         color,
     };
-}
+};
 
-function drawDino(dino) {
+const drawDino = function (dino) {
     r.DrawRectangle(dino.x, dino.y, dino.width, dino.height, dino.color);
-}
+};
 
-function startJump(dino) {
+const startJump = function (dino) {
     if (!dino.isJump) {
         dino.isJump = true;
         dino.initialVelocity.x = dino.currentVelocity.x;
         dino.initialVelocity.y = dino.currentVelocity.y;
     }
-}
+};
 
-function updateDinoJump(dino, gravity, dt) {
-    if (dino.isJump) jumpDino(dino, gravity, dt);
-}
-
-function isJumpKeyPressed(key) {
-    const wKey = 87;
-    const spacebarKey = 32;
-    const upArrowKey = 265;
-
-    return [wKey, spacebarKey, upArrowKey].includes(key);
-}
-
-function resetDino(dino) {
+const resetDino = function (dino) {
     if (dino.y >= dino.initialY) {
         dino.y = dino.initialY;
         dino.initialVelocity.x = 0;
         dino.initialVelocity.y = 0;
         dino.isJump = false;
     }
-}
+};
 
-function jumpDino(dino, gravity, dt) {
+const jumpDino = function (dino, gravity, dt) {
     if (!dino.isJump) return;
 
     dino.initialVelocity.x += gravity.x * dt;
@@ -59,7 +47,19 @@ function jumpDino(dino, gravity, dt) {
     dino.y += dino.initialVelocity.y * dt;
 
     resetDino(dino);
-}
+};
+
+const updateDinoJump = function (dino, gravity, dt) {
+    if (dino.isJump) jumpDino(dino, gravity, dt);
+};
+
+const isJumpKeyPressed = function (key) {
+    const wKey = 87;
+    const spacebarKey = 32;
+    const upArrowKey = 265;
+
+    return [wKey, spacebarKey, upArrowKey].includes(key);
+};
 
 module.exports = {
     createDino,
