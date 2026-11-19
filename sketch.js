@@ -27,23 +27,23 @@ const setup = function () {
 };
 
 const update = function (world) {
+  const { dino, obstacles, gravity, ground } = world;
+  const key = r.GetKeyPressed();
+  const dt = r.GetFrameTime();
+
   if (world.isGameOver) return;
 
-  if (geometry.isCollision(world.dino, world.obstacles)) {
+  if (geometry.isCollision(dino, obstacles)) {
     world.isGameOver = true;
     return;
   }
 
-  const key = r.GetKeyPressed();
-
   if (d.isJumpKeyPressed(key)) {
-    d.startJump(world.dino);
+    d.startJump(dino);
   }
 
-  const dt = r.GetFrameTime();
-
-  d.updateDinoJump(world.dino, world.gravity, dt);
-  o.updateObstacles(world.obstacles, world.ground, dt);
+  d.updateDinoJump(dino, gravity, dt);
+  o.updateObstacles(obstacles, ground, dt);
 };
 
 const drawLogs = function (dino, obstacles, gravity) {
@@ -52,7 +52,7 @@ const drawLogs = function (dino, obstacles, gravity) {
   r.DrawText(`Obstacle 2: (${obstacles[1].x.toFixed(2)}, ${obstacles[1].y.toFixed(2)})`, 450, 420, 16, r.BLACK);
   r.DrawText(`Obstacle 3: (${obstacles[2].x.toFixed(2)}, ${obstacles[2].y.toFixed(2)})`, 700, 420, 16, r.BLACK);
   r.DrawText(`Velocity: ${dino.currentVelocity.y.toFixed(2)}`, 10, 450, 16, r.BLACK);
-  r.DrawText(`Gravity: ${gravity}`, 200, 450, 16, r.BLACK);
+  r.DrawText(`Gravity: (${gravity.x}, ${gravity.y})`, 200, 450, 16, r.BLACK);
   r.DrawText(`dt: ${r.GetFrameTime()}`, 400, 450, 16, r.BLACK);
 };
 
@@ -60,13 +60,15 @@ const draw = function (world) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  g.drawGround(world.ground);
-  o.drawObstacles(world.obstacles);
-  d.drawDino(world.dino);
+  const { isGameOver, gravity, ground, dino, obstacles } = world;
 
-  drawLogs(world.dino, world.obstacles, world.gravity);
+  g.drawGround(ground);
+  o.drawObstacles(obstacles);
+  d.drawDino(dino);
 
-  if (world.isGameOver) {
+  drawLogs(dino, obstacles, gravity);
+
+  if (isGameOver) {
     r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
   }
 

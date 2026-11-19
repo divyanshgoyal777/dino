@@ -21,30 +21,36 @@ const drawDino = function (dino) {
 };
 
 const startJump = function (dino) {
+    const { initialVelocity, currentVelocity } = dino;
+
     if (!dino.isJump) {
         dino.isJump = true;
-        dino.initialVelocity.x = dino.currentVelocity.x;
-        dino.initialVelocity.y = dino.currentVelocity.y;
+        initialVelocity.x = currentVelocity.x;
+        initialVelocity.y = currentVelocity.y;
     }
 };
 
 const resetDino = function (dino) {
+    const { initialVelocity } = dino;
+
     if (dino.y >= dino.initialY) {
         dino.y = dino.initialY;
-        dino.initialVelocity.x = 0;
-        dino.initialVelocity.y = 0;
+        initialVelocity.x = 0;
+        initialVelocity.y = 0;
         dino.isJump = false;
     }
 };
 
 const jumpDino = function (dino, gravity, dt) {
+    const { initialVelocity } = dino;
+
     if (!dino.isJump) return;
 
-    dino.initialVelocity.x += gravity.x * dt;
-    dino.initialVelocity.y += gravity.y * dt;
+    initialVelocity.x += gravity.x * dt;
+    initialVelocity.y += gravity.y * dt;
 
-    dino.x += dino.initialVelocity.x * dt;
-    dino.y += dino.initialVelocity.y * dt;
+    dino.x += initialVelocity.x * dt;
+    dino.y += initialVelocity.y * dt;
 
     resetDino(dino);
 };
