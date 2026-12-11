@@ -1,8 +1,6 @@
 const r = require("raylib");
 
-const getRandom = (min, max) => {
-  return Math.floor(Math.random() * (max - min) + min);
-};
+const getRandom = (min, max) => Math.floor(Math.random() * (max - min) + min);
 
 const createObstacle = (
   x,
@@ -73,9 +71,7 @@ const drawObstacles = (obstacles) => {
   }
 };
 
-const moveObstacle = (obstacle, dt) => {
-  obstacle.x -= obstacle.velocity.x * dt;
-};
+const moveObstacle = (obstacle, dt) => (obstacle.x -= obstacle.velocity.x * dt);
 
 const recycleObstacles = (obstacles, ground) => {
   for (const obstacle of obstacles) {

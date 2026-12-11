@@ -4,9 +4,7 @@ const d = require("./dino");
 const o = require("./obstacle");
 const geometry = require("./geometry");
 
-const running = () => {
-  return !r.WindowShouldClose();
-};
+const running = () => !r.WindowShouldClose();
 
 const setup = () => {
   const WIDTH = 1000;
@@ -116,9 +114,7 @@ const draw = (world) => {
   r.EndDrawing();
 };
 
-const teardown = () => {
-  r.CloseWindow();
-};
+const teardown = () => r.CloseWindow();
 
 module.exports = {
   running,

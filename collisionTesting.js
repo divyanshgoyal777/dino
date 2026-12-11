@@ -1,20 +1,14 @@
 const geometry = require("./geometry");
 
-const areEqual = (result, expected) => {
-  return result === expected;
-};
+const areEqual = (result, expected) => result === expected;
 
-const getSymbol = (isPassed) => {
-  return isPassed ? "✅" : "❌";
-};
+const getSymbol = (isPassed) => (isPassed ? "✅" : "❌");
 
-const getMessage = (isPassed, result, expected) => {
-  return isPassed ? "" : `\nExpected: ${expected} \nActual: ${result}`;
-};
+const getMessage = (isPassed, result, expected) =>
+  isPassed ? "" : `\nExpected: ${expected} \nActual: ${result}`;
 
-const formatMessage = (symbol, title, message) => {
-  return `${symbol} ${title} ${message}`;
-};
+const formatMessage = (symbol, title, message) =>
+  `${symbol} ${title} ${message}`;
 
 const test = (title, result, expected) => {
   const isPassed = areEqual(result, expected);
@@ -25,9 +19,7 @@ const test = (title, result, expected) => {
   return formattedMessage;
 };
 
-const getSeparator = () => {
-  return "------------------------";
-};
+const getSeparator = () => "------------------------";
 
 const runTestCases = (testCases) => {
   const separator = getSeparator();
