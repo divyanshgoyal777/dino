@@ -12,7 +12,7 @@ const {
   drawObstacles,
   updateObstacles,
 } = require("./obstacle");
-const geometry = require("./geometry");
+const { isCollision } = require("./geometry");
 const { drawLogs } = require("./drawLogs");
 
 const running = () => !r.WindowShouldClose();
@@ -30,7 +30,6 @@ const setup = () => {
   r.SetTargetFPS(screen.fps);
 
   const gravity = { x: 0, y: 2160 };
-
   const ground = createGround(0, screen.height, screen.width, 6, r.BLACK);
   const dino = createDino(
     200,
@@ -62,14 +61,12 @@ const update = (world) => {
 
   if (world.isGameOver) return;
 
-  if (geometry.isCollision(dino, obstacles)) {
+  if (isCollision(dino, obstacles)) {
     world.isGameOver = true;
     return;
   }
 
-  if (isJumpKeyPressed(key)) {
-    startJump(dino);
-  }
+  if (isJumpKeyPressed(key)) startJump(dino);
 
   updateDinoJump(dino, gravity, dt);
   updateObstacles(obstacles, ground, dt);
@@ -87,19 +84,11 @@ const draw = (world) => {
 
   drawLogs(dino, obstacles, gravity);
 
-  if (isGameOver) {
-    r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
-  }
+  if (isGameOver) r.DrawText("GAME OVER!", 300, 200, 60, r.RED);
 
   r.EndDrawing();
 };
 
 const teardown = () => r.CloseWindow();
 
-module.exports = {
-  running,
-  setup,
-  update,
-  draw,
-  teardown,
-};
+module.exports = { running, setup, update, draw, teardown };
