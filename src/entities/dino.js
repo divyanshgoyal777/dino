@@ -76,10 +76,17 @@ const isJumpKeyPressed = (key) => {
   return [wKey, spacebarKey, upArrowKey].includes(key);
 };
 
+const handleDinoJump = (dino, key) => {
+  if (isJumpKeyPressed(key)) {
+    startJump(dino);
+  }
+};
+
 module.exports = {
   createDino,
   drawDino,
   startJump,
   isJumpKeyPressed,
   updateDinoJump,
+  handleDinoJump,
 };
