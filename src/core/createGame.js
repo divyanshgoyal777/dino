@@ -3,6 +3,12 @@ const { createGround } = require("../entities/ground");
 const { createDino } = require("../entities/dino");
 const { createObstacles } = require("../entities/obstacle");
 
+const createGameState = () => ({
+  RUNNING: "running",
+  GAMEOVER: "game_over",
+  CURRENT: "running",
+});
+
 const createGame = () => {
   const screen = { width: 1000, height: 500, title: "Dino", fps: 60 };
   const gravity = { x: 0, y: 2160 };
@@ -26,8 +32,9 @@ const createGame = () => {
     16,
     r.RED,
   );
+  const state = createGameState();
 
-  return { screen, gravity, ground, dino, obstacles, isGameOver: false };
+  return { screen, gravity, ground, dino, obstacles, state, isGameOver: false };
 };
 
 module.exports = { createGame };

@@ -26,9 +26,14 @@ const update = (world) => {
 
   if (handleRestart(world, key)) return;
 
-  if (handleGameOver(world)) return;
-
-  updateGame(world, key, dt);
+  switch (world.state.CURRENT) {
+    case world.state.RUNNING:
+      updateGame(world, key, dt);
+      handleGameOver(world);
+      break;
+    case world.state.GAMEOVER:
+      break;
+  }
 };
 
 const draw = (world) => {

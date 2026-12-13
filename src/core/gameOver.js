@@ -5,6 +5,8 @@ const handleGameOver = (world) => {
 
   if (isCollision(world.dino, world.obstacles)) {
     world.isGameOver = true;
+    world.state.CURRENT = world.state.GAMEOVER;
+
     return true;
   }
 
