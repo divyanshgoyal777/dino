@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const createObstacleFactory = function () {
+const obstacle = function () {
   const getRandom = (min, max) =>
     Math.floor(Math.random() * (max - min + 1)) + min;
 
@@ -64,10 +64,9 @@ const createObstacleFactory = function () {
     }
   };
 
-  const moveObstacle = (obstacle, dt) =>
-    (obstacle.x -= obstacle.velocity.x * dt);
+  const move = (obstacle, dt) => (obstacle.x -= obstacle.velocity.x * dt);
 
-  const recycleObstacles = (obstacles, ground) => {
+  const recycle = (obstacles, ground) => {
     while (obstacles.length > 0 && obstacles[0].x + obstacles[0].width < 0) {
       const obstacle = obstacles.shift();
 
@@ -91,7 +90,7 @@ const createObstacleFactory = function () {
   };
 
   return {
-    createObstacles: function (
+    create: function (
       n,
       screenWidth,
       groundY,
@@ -126,22 +125,22 @@ const createObstacleFactory = function () {
       return obstacles;
     },
 
-    drawObstacles: function (obstacles) {
+    draw: function (obstacles) {
       for (const obstacle of obstacles) {
         drawObstacle(obstacle, obstacle.color);
       }
     },
 
-    updateObstacles: function (obstacles, ground, dt) {
+    update: function (obstacles, ground, dt) {
       for (const obstacle of obstacles) {
-        moveObstacle(obstacle, dt);
+        move(obstacle, dt);
       }
 
-      recycleObstacles(obstacles, ground);
+      recycle(obstacles, ground);
     },
   };
 };
 
 module.exports = {
-  createObstacleFactory,
+  obstacle,
 };

@@ -11,7 +11,7 @@ const dino = function () {
     }
   };
 
-  const resetDino = (dino) => {
+  const reset = (dino) => {
     const { initialVelocity } = dino;
 
     if (dino.y >= dino.initialY) {
@@ -22,7 +22,7 @@ const dino = function () {
     }
   };
 
-  const jumpDino = (dino, gravity, dt) => {
+  const jump = (dino, gravity, dt) => {
     const { initialVelocity } = dino;
 
     if (!dino.isJump) return;
@@ -33,7 +33,7 @@ const dino = function () {
     dino.x += initialVelocity.x * dt;
     dino.y += initialVelocity.y * dt;
 
-    resetDino(dino);
+    reset(dino);
   };
 
   const isJumpKeyPressed = (key) => {
@@ -45,7 +45,7 @@ const dino = function () {
   };
 
   return {
-    createDino: function (
+    create: function (
       x,
       width,
       height,
@@ -70,15 +70,15 @@ const dino = function () {
       };
     },
 
-    drawDino: function (dino) {
+    draw: function (dino) {
       r.DrawRectangle(dino.x, dino.y, dino.width, dino.height, dino.color);
     },
 
-    updateDinoJump: function (dino, gravity, dt) {
-      if (dino.isJump) jumpDino(dino, gravity, dt);
+    updateJump: function (dino, gravity, dt) {
+      if (dino.isJump) jump(dino, gravity, dt);
     },
 
-    handleDinoJump: function (dino, key) {
+    handleJump: function (dino, key) {
       if (isJumpKeyPressed(key)) {
         startJump(dino);
       }

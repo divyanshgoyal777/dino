@@ -1,61 +1,80 @@
 const r = require("raylib");
-const { createGame } = require("./core/createGame");
-const { drawGame } = require("./drawing/drawGame");
-const { dino } = require("./entities/dino.js");
-const { ground } = require("./entities/ground.js");
-const { createObstacleFactory } = require("./entities/obstacle.js");
-const { handleGameOver } = require("./core/gameOver");
-const { handleRestart } = require("./core/restartGame");
+const { ground } = require("./entities/ground");
+const { dino } = require("./entities/dino");
+const { obstacle } = require("./entities/obstacle");
+const { drawLogs } = require("./drawing/drawLogs");
+const { drawGameOver } = require("./drawing/drawGameOver");
 
-const dinosaur = dino();
-const surface = ground();
-const obstacleFactory = createObstacleFactory();
+const d = dino();
+const g = ground();
+const o = obstacle();
 
-const running = () => !r.WindowShouldClose();
+const createGameState = () => ({
+  RUNNING: "running",
+  GAMEOVER: "game_over",
+  CURRENT: "running",
+});
 
-const initializeScreen = (screen) => {
-  r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(screen.width, screen.height, screen.title);
-  r.SetTargetFPS(screen.fps);
+const game = function () {
+  return {
+    create: function () {
+      const screen = { width: 1000, height: 500, title: "Dino", fps: 60 };
+      const gravity = { x: 0, y: 2160 };
+      const ground = g.create(0, screen.height, screen.width, 6, r.BLACK);
+      const dino = d.create(
+        200,
+        32,
+        48,
+        ground.start.y,
+        ground.groundOffset,
+        -760,
+        false,
+        r.DARKGREEN,
+      );
+      const obstacles = o.create(
+        5,
+        screen.width,
+        ground.start.y,
+        ground.groundOffset,
+        300,
+        16,
+        r.RED,
+      );
+      const state = createGameState();
+
+      return {
+        screen,
+        gravity,
+        ground,
+        dino,
+        obstacles,
+        state,
+        isGameOver: false,
+      };
+    },
+
+    draw: function (world) {
+      const { isGameOver, gravity, ground, dino, obstacles, screen } = world;
+
+      o.draw(obstacles);
+      g.draw(ground);
+      d.draw(dino);
+
+      drawLogs(dino, obstacles, gravity);
+
+      if (isGameOver) drawGameOver(screen);
+    },
+
+    update: function (world, key, dt) {
+      const { dino, obstacles, gravity, ground } = world;
+
+      g.update(ground);
+      d.updateJump(dino, gravity, dt);
+      o.update(obstacles, ground, dt);
+
+      d.handleJump(dino, key);
+    },
+  };
 };
 
-const setup = () => {
-  const game = createGame();
-  initializeScreen(game.screen);
-
-  return game;
-};
-
-const update = (game) => {
-  const key = r.GetKeyPressed();
-  const dt = r.GetFrameTime();
-  const { dino, obstacles, gravity, ground } = game;
-
-  if (handleRestart(game, key)) return;
-
-  switch (game.state.CURRENT) {
-    case game.state.RUNNING:
-      surface.updateGround(ground);
-      dinosaur.updateDinoJump(dino, gravity, dt);
-      obstacleFactory.updateObstacles(obstacles, ground, dt);
-      dinosaur.handleDinoJump(dino, key);
-
-      handleGameOver(game);
-      break;
-    case game.state.GAMEOVER:
-      break;
-  }
-};
-
-const draw = (game) => {
-  r.BeginDrawing();
-  r.ClearBackground(r.WHITE);
-
-  drawGame(game);
-
-  r.EndDrawing();
-};
-
-const teardown = () => r.CloseWindow();
-
-module.exports = { running, setup, update, draw, teardown };
+module.exports = { game };

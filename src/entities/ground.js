@@ -2,7 +2,7 @@ const r = require("raylib");
 
 const ground = function () {
   return {
-    createGround: function (startX, screenHeight, endX, thickness, color) {
+    create: function (startX, screenHeight, endX, thickness, color) {
       const groundY = screenHeight * 0.8;
 
       return {
@@ -24,7 +24,7 @@ const ground = function () {
       };
     },
 
-    updateGround: function (ground) {
+    update: function (ground) {
       ground.scrollOffset += ground.speed;
 
       ground.bumps.forEach((bump) => {
@@ -49,7 +49,7 @@ const ground = function () {
       ground.nextBumpX -= ground.speed;
     },
 
-    drawGround: function (ground) {
+    draw: function (ground) {
       const points = [
         { x: ground.start.x, y: ground.start.y },
         ...ground.bumps,
