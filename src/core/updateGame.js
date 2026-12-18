@@ -2,8 +2,8 @@ const { handleDinoJump, updateDinoJump } = require("../entities/dino");
 const { updateGround } = require("../entities/ground");
 const { updateObstacles } = require("../entities/obstacle.js");
 
-const updateGame = (world, key, dt) => {
-  const { dino, obstacles, gravity, ground } = world;
+const updateGame = (game, key, dt) => {
+  const { dino, obstacles, gravity, ground } = game;
 
   updateGround(ground);
   updateDinoJump(dino, gravity, dt);

@@ -1,11 +1,11 @@
 const { isCollision } = require("../utils/geometry");
 
-const handleGameOver = (world) => {
-  if (world.isGameOver) return true;
+const handleGameOver = (game) => {
+  if (game.isGameOver) return true;
 
-  if (isCollision(world.dino, world.obstacles)) {
-    world.isGameOver = true;
-    world.state.CURRENT = world.state.GAMEOVER;
+  if (isCollision(game.dino, game.obstacles)) {
+    game.isGameOver = true;
+    game.state.CURRENT = game.state.GAMEOVER;
 
     return true;
   }

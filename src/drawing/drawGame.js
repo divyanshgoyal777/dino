@@ -4,8 +4,8 @@ const { drawObstacles } = require("../entities/obstacle");
 const { drawLogs } = require("./drawLogs");
 const { drawGameOver } = require("./drawGameOver");
 
-const drawGame = (world) => {
-  const { isGameOver, gravity, ground, dino, obstacles, screen } = world;
+const drawGame = (game) => {
+  const { isGameOver, gravity, ground, dino, obstacles, screen } = game;
 
   drawObstacles(obstacles);
   drawGround(ground);

@@ -20,27 +20,27 @@ const setup = () => {
   return game;
 };
 
-const update = (world) => {
+const update = (game) => {
   const key = r.GetKeyPressed();
   const dt = r.GetFrameTime();
 
-  if (handleRestart(world, key)) return;
+  if (handleRestart(game, key)) return;
 
-  switch (world.state.CURRENT) {
-    case world.state.RUNNING:
-      updateGame(world, key, dt);
-      handleGameOver(world);
+  switch (game.state.CURRENT) {
+    case game.state.RUNNING:
+      updateGame(game, key, dt);
+      handleGameOver(game);
       break;
-    case world.state.GAMEOVER:
+    case game.state.GAMEOVER:
       break;
   }
 };
 
-const draw = (world) => {
+const draw = (game) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  drawGame(world);
+  drawGame(game);
 
   r.EndDrawing();
 };

@@ -1,15 +1,15 @@
 const game = require("./src/game");
 
-const loop = (world) => {
+const loop = (dinoGame) => {
   while (game.running()) {
-    game.update(world);
-    game.draw(world);
+    game.update(dinoGame);
+    game.draw(dinoGame);
   }
 };
 
 const main = () => {
-  const world = game.setup();
-  loop(world);
+  const dinoGame = game.setup();
+  loop(dinoGame);
   game.teardown();
 };
 

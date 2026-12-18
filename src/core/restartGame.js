@@ -1,10 +1,10 @@
 const r = require("raylib");
 const { createGame } = require("./createGame");
 
-const handleRestart = (world, key) => {
-  if (!world.isGameOver || key !== r.KEY_R) return false;
+const handleRestart = (game, key) => {
+  if (!game.isGameOver || key !== r.KEY_R) return false;
 
-  Object.assign(world, createGame());
+  Object.assign(game, createGame());
 
   return true;
 };
