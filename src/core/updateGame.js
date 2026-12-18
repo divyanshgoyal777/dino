@@ -1,15 +1,19 @@
-const { handleDinoJump, updateDinoJump } = require("../entities/dino");
-const { updateGround } = require("../entities/ground");
-const { updateObstacles } = require("../entities/obstacle.js");
+const { dino } = require("../entities/dino");
+const { ground } = require("../entities/ground");
+const { createObstacleFactory } = require("../entities/obstacle.js");
 
-const updateGame = (game, key, dt) => {
-  const { dino, obstacles, gravity, ground } = game;
+const dinosaur = dino();
+const surface = ground();
+const obstacleFactory = createObstacleFactory();
 
-  updateGround(ground);
-  updateDinoJump(dino, gravity, dt);
-  updateObstacles(obstacles, ground, dt);
+const updateGame = (world, key, dt) => {
+  const { dino, obstacles, gravity, ground } = world;
 
-  handleDinoJump(dino, key);
+  surface.updateGround(ground);
+  dinosaur.updateDinoJump(dino, gravity, dt);
+  obstacleFactory.updateObstacles(obstacles, ground, dt);
+
+  dinosaur.handleDinoJump(dino, key);
 };
 
 module.exports = { updateGame };

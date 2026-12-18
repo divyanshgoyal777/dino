@@ -1,7 +1,11 @@
 const r = require("raylib");
-const { createGround } = require("../entities/ground");
-const { createDino } = require("../entities/dino");
-const { createObstacles } = require("../entities/obstacle");
+const { ground } = require("../entities/ground");
+const { dino } = require("../entities/dino");
+const { createObstacleFactory } = require("../entities/obstacle");
+
+const dinosaur = dino();
+const surface = ground();
+const obstacleFactory = createObstacleFactory();
 
 const createGameState = () => ({
   RUNNING: "running",
@@ -12,8 +16,14 @@ const createGameState = () => ({
 const createGame = () => {
   const screen = { width: 1000, height: 500, title: "Dino", fps: 60 };
   const gravity = { x: 0, y: 2160 };
-  const ground = createGround(0, screen.height, screen.width, 6, r.BLACK);
-  const dino = createDino(
+  const ground = surface.createGround(
+    0,
+    screen.height,
+    screen.width,
+    6,
+    r.BLACK,
+  );
+  const dino = dinosaur.createDino(
     200,
     32,
     48,
@@ -23,7 +33,7 @@ const createGame = () => {
     false,
     r.DARKGREEN,
   );
-  const obstacles = createObstacles(
+  const obstacles = obstacleFactory.createObstacles(
     5,
     screen.width,
     ground.start.y,
